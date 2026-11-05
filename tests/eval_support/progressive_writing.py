@@ -14,7 +14,7 @@ import shutil
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SUITE = ROOT / "assets" / "evals" / "progressive_writing"
+SUITE = ROOT / "tests" / "evals" / "progressive_writing"
 FIXTURE = SUITE / "cases.json"
 READER = Path(__file__).with_name("progressive_reader.py")
 

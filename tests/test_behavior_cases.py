@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "assets" / "evals" / "behavior_cases.json"
+CASES = ROOT / "tests" / "evals" / "behavior_cases.json"
 
 
 class BehaviorCaseTests(unittest.TestCase):
