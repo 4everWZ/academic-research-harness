@@ -1,5 +1,9 @@
 {
-  "additional_evaluations": ["progressive_writing/runs/2026-10-25/review.json"],
+  "additional_evaluations": [
+    "progressive_writing/runs/2026-10-25/review.json",
+    "progressive_writing/runs/2026-11-05-paper-layout/layout_validation.json",
+    "progressive_writing/runs/2026-11-05-paper-layout/review.json"
+  ],
   "version": "0.16.0",
   "date": "2026-10-03",
   "scope": "Combine comprehensive removal of defensive writing with precise scientific modeling, prioritizing ML/deep learning/computer science while remaining applicable to other fields.",

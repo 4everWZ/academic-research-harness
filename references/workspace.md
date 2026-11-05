@@ -41,6 +41,6 @@ python "<skill-root>/scripts/validate_paper_index.py" .
 
 ## Optional outlet profile
 
-The initializer's `provisional` status is a tool default. To record a confirmed target, use the author's chosen venue with `--venue`, `--venue-status confirmed`, `--venue-authority`, and `--outlet-mode`. These fields belong to the tool's profile schema; ordinary writing does not require a decision record.
+Record a known venue with `--venue` and its type with `--outlet-mode` in the paper's `venue_profile.md`. The initializer defaults to `provisional` for a new profile. For a confirmed decision, pass `--venue-status confirmed` and `--venue-authority` with the authority and date.
 
-Changing confirmed to provisional clears authority/date; reconfirmation needs a new authority value. Repair a legacy provisional profile with stale authority by rebinding its venue as provisional. The `--suffix-venue` option applies only to a new workspace; it does not rename an existing one. Supply `--venue-slug` if the name has no usable ASCII slug.
+When retargeting, update the profile at the same paper path and supply the decision status explicitly. Returning to provisional clears authority and date. For legacy callers, `--suffix-venue` with optional `--venue-slug` still supports creation of a suffixed workspace. New projects use the paper name alone.

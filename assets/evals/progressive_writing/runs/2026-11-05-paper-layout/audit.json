@@ -1,0 +1,22 @@
+{
+  "evidence_checks_passed": true,
+  "behavior_review": "required separately; evidence checks do not grade prose or prove model attention",
+  "cases": [
+    {
+      "id": "material_links",
+      "reference_reads": [
+        "candidate/references/paper-project.md",
+        "candidate/references/results-to-paper.md",
+        "candidate/references/writing-style.md"
+      ],
+      "trace_errors": [],
+      "checks": {
+        "trace_valid": true,
+        "full_style_emitted": true,
+        "selective_references": true,
+        "source_inputs_unchanged": true,
+        "outputs_present": true
+      }
+    }
+  ]
+}

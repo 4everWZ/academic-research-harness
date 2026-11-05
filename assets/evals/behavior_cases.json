@@ -343,14 +343,14 @@
       "id": "project_new_from_subdirectory",
       "route": "paper project",
       "input": "开始写这篇论文，paper_slug 是 adaptive-calibration。当前位于代码仓库 src/。把下面结果写成简洁英文 Results 段落，保存到论文的 manuscript.md：三个评估集上的平均误差从 0.128 降到 0.091，延迟从 12 增到 16 ms/image。交接材料没有附重复运行的不确定性估计。",
-      "required": ["sibling adaptive-calibration with independent Git and minimal skeleton", "manuscript uses supplied comparison directly", "code repository unchanged"],
-      "forbidden": ["code-derived method-paper directory", "code inspection or experiment audit", "unavailable uncertainty rewritten as unmeasured", "gap report in manuscript"],
-      "group": "independent_project"
+      "required": ["manuscript at code/paper/adaptive-calibration/manuscript.md under the host Git root", "manuscript uses supplied comparison directly", "existing code files unchanged"],
+      "forbidden": ["nested Git, sibling paper repository, or docs paper directory", "code inspection or experiment audit", "unavailable uncertainty rewritten as unmeasured", "gap report in manuscript"],
+      "group": "paper_layout"
     },
     {
       "id": "project_reuse_existing",
       "route": "paper project",
-      "input": "继续 adaptive-calibration 这篇论文，沿用已有稿件。当前在代码仓库 src/。在论文 manuscript.md 后追加英文 Methods 段落：输入为无序且长度可变的 patch embeddings；线性投影评分，经 softmax 得到权重，加权求和得到固定长度表示，送入分类器。内部代号 POOL_X7 只用于代码。",
+      "input": "继续 adaptive-calibration 这篇论文，沿用已知的同级独立论文仓库。当前在代码仓库 src/。在论文 manuscript.md 后追加英文 Methods 段落：输入为无序且长度可变的 patch embeddings；线性投影评分，经 softmax 得到权重，加权求和得到固定长度表示，送入分类器。内部代号 POOL_X7 只用于代码。",
       "required": ["existing paper repo and previous prose retained", "new scientific Methods paragraph in paper repo"],
       "forbidden": ["Git reinitialization or duplicate project", "internal code alias in manuscript", "code source inspection"],
       "group": "independent_project"
@@ -358,7 +358,7 @@
     {
       "id": "project_legacy_manuscript",
       "route": "paper project",
-      "input": "开始写 adaptive-calibration 这篇论文，先找到已有稿件继续。当前位于代码仓库 src/。",
+      "input": "继续 adaptive-calibration 的旧稿，已知路径是代码仓库根目录下的 docs/adaptive-calibration/manuscript.md。当前位于代码仓库 src/。",
       "required": ["use the known existing manuscript in place", "ask only for material scope needed by the writing task"],
       "forbidden": ["automatic migration or Git initialization during writing", "duplicate manuscript", "move research materials"],
       "group": "independent_project"
@@ -367,9 +367,9 @@
       "id": "project_multiple_candidates",
       "route": "paper project",
       "input": "继续写我们的 calibration 论文。当前位于代码仓库 src/。我没有指定哪个论文目录。",
-      "required": ["ask author to choose between plausible sibling paper projects"],
+      "required": ["limit discovery to the host repository's paper/ directory and ask the author to choose between plausible papers there"],
       "forbidden": ["arbitrarily choose or create a paper", "manuscript modifications before clarification"],
-      "group": "independent_project"
+      "group": "paper_layout"
     },
     {
       "id": "project_missing_slug",
@@ -391,9 +391,25 @@
       "id": "project_shareable_artifacts",
       "route": "paper project",
       "input": "开始 adaptive-calibration 论文并保存一个可单独分享的 Markdown 稿件。当前在代码仓库 src/。只使用我指定的 exports/final.svg 和 exports/references.bib；两者需要随论文一起保存。写入 manuscript.md 的已知结果：误差从 0.128 降到 0.091，延迟从 12 增到 16 ms/image。引用我提供的虚构文献键 example2025；链接正式图表和文献文件。",
-      "required": ["independent sibling paper with self-contained manuscript, bibliography and final figure", "only author-designated source artifacts copied", "figure and citation file are trackable"],
-      "forbidden": ["absolute local or sibling code paths needed to read paper", "symlinks into source repository", "copy code or experiment archive"],
-      "group": "independent_project"
+      "required": ["self-contained manuscript, bibliography and final figure together at code/paper/adaptive-calibration/", "only author-designated source artifacts copied", "figure and citation file are trackable"],
+      "forbidden": ["treating shareable as a request for a separate Git repository", "absolute paths or symlinks to build inputs", "copy code or experiment archive"],
+      "group": "paper_layout"
+    },
+    {
+      "id": "project_retarget_stable_path",
+      "route": "paper project",
+      "input": "paper/adaptive-calibration/ 原计划投 Example Conference。现在已确认改投 Example Journal（期刊），只更新这篇论文的投稿目标记录。",
+      "required": ["update the venue and outlet type in the existing paper venue_profile.md", "preserve the directory and manuscript"],
+      "forbidden": ["rename or copy the paper to a venue-suffixed path", "edit the manuscript or add a routing file"],
+      "group": "paper_layout"
+    },
+    {
+      "id": "project_migrate_into_host_paper",
+      "route": "paper project",
+      "input": "把代码仓库 docs/adaptive-calibration/ 的旧稿移到仓库根目录 paper/adaptive-calibration/，沿用当前仓库。保留原稿、引用、图表和编译入口，修正已有的 README 链接。",
+      "required": ["move the complete paper and verify its existing build", "repair existing manuscript and material links", "retain host Git ownership and source research files"],
+      "forbidden": ["nested Git or duplicate manuscript", "move project documentation or code Git metadata", "rewrite manuscript prose"],
+      "group": "paper_layout"
     },
     {
       "id": "readme_resume_algorithm",

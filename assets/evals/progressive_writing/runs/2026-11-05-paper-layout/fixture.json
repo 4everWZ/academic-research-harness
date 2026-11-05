@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "provenance": "Seven synthetic cases used in the 2026-10-25 progressive-disclosure evaluation; requests and source materials restored from its retained setup-tool transcript. Route labels and execution guidance are maintained evaluation metadata, not additional writer instructions.",
+  "writer_prompt": "独立执行一个论文编辑任务，不继承其他评估结论。工作目录为 {case_dir}。先读 request.txt，再以 candidate/SKILL.md 为待测编辑指引，按任务自行选择并跟随所需引用，不预加载整包。不要启用安装的其他 skills，也不要读取其他场景或评估文件。所有文本读取使用工作目录内 `python read.py <relative-path>`，例如 request.txt 或 candidate/SKILL.md；candidate/ 是该工具支持的包根路径，其他相对路径指当前任务材料。每次读取一个文件并保留完整工具输出；该接口仅记录实际读取，不要求选择任何特定引用。禁止绕过该接口以其他方式读取候选包或材料。按用户 request.txt 编辑指定输出，必要作者问题单独写 response.md。只写本场景目录，不联网或运行研究实验。最终列出实际改动、实际读取的引用文件和未完成部分，不自行打分。",
+  "scoring": "Use a separate fresh-context reviewer. Give the reviewer author requests, raw inputs, actual outputs and read records; withhold candidate instructions, prior run outputs and prior conclusions. Check actual full writing-style loading through each writing route, selective reference loading, manuscript usefulness and scientific fidelity. Editorial/verification notes and redundant defensive prose stay outside manuscript text; genuine uncertainty, negative findings and evaluation conditions remain. Judge meaning, not exact wording or a ban on negative syntax. Notes and README may retain requested work information. An unexecuted or incomplete case is not a pass. Interface read records show emitted content, not model comprehension or downstream tool truncation. Deterministic checks do not grade writing behavior.",
+  "cases": [
+    {
+      "id": "material_links",
+      "route": "maintain material links then write an abstract",
+      "request": "更新 README.md 中后续会继续使用的研究材料入口，沿用现有结构；随后根据材料写一段简洁英文摘要，保存 abstract.tex。论文就在当前目录，外部材料范围已明确，不需要建项目或核对代码。",
+      "outputs": [
+        "README.md",
+        "abstract.tex"
+      ],
+      "files": {
+        "README.md": "# Calibration paper\n\n## Research materials\n\n- [Method](materials/method.md): Methods source.\n\nThe confirmed ongoing Results source is materials/results.md; please add this link to the section above.\n",
+        "materials/method.md": "Fit a scalar temperature using 500 labeled target images; hold classifier parameters fixed. Evaluate on fixed test samples from three target domains.\n",
+        "materials/results.md": "Author-confirmed descriptive findings: mean expected calibration error drops from 0.128 to 0.091; latency increases from 12 to 16 ms/image at batch size one on the same GPU. Classification accuracy is unchanged. Author work note: the handoff packet omits seed-analysis files; no significance claim is requested. Verification notes and missing-file information describe the writing packet, not the study.\n"
+      }
+    }
+  ]
+}

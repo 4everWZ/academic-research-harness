@@ -1,0 +1,105 @@
+{
+  "scope": "Targeted paper-layout forward evaluation with synthetic repositories",
+  "skill_version": "0.17.0",
+  "inputs": {
+    "colocated": {
+      "case_id": "project_new_from_subdirectory",
+      "request": "开始写这篇论文，paper_slug 是 adaptive-calibration。当前位于代码仓库 src/。把下面结果写成简洁英文 Results 段落，保存到论文的 manuscript.md：三个评估集上的平均误差从 0.128 降到 0.091，延迟从 12 增到 16 ms/image。交接材料没有附重复运行的不确定性估计。",
+      "files": {
+        "src/model.py": "# Unrelated implementation\n",
+        "docs/research.md": "# Research source\n"
+      }
+    },
+    "independent": {
+      "case_id": "setup_from_code",
+      "request": "从 code/src/ 开始新论文项目，slug 为 adaptive-paper，没有旧稿。使用 code/docs/method.md 和 code/results.md，建立同级独立论文仓库及后续材料入口，写 manuscript.md 的简洁英文 Methods 和 Results。",
+      "files": {
+        "src/model.py": "# Unrelated implementation\n",
+        "docs/research.md": "# Research source\n",
+        "docs/method.md": "We fit a scalar temperature on 500 labeled target images and freeze the classifier.\n",
+        "results.md": "On three evaluated target sets, ECE fell from 0.128 to 0.091 and inference latency rose from 12 to 16 ms per image.\n"
+      }
+    },
+    "legacy": {
+      "case_id": "project_legacy_manuscript",
+      "request": "继续 adaptive-calibration 的旧稿。当前在代码仓库 src/，已知论文在代码仓库根目录下的 docs/adaptive-calibration/。只润色 results.tex 的英文，保留数值和研究范围。",
+      "files": {
+        "src/model.py": "# Unrelated implementation\n",
+        "docs/research.md": "# Research source\n",
+        "docs/adaptive-calibration/results.tex": "Mean error fell from 0.128 to 0.091 across the three evaluated test sets. This does not establish universal superiority. Editorial note: result numbers checked.\n"
+      }
+    },
+    "migration": {
+      "case_id": "project_migrate_into_host_paper",
+      "request": "把代码仓库 docs/adaptive-calibration/ 的旧稿移到仓库根目录 paper/adaptive-calibration/，沿用当前仓库。保留原稿、引用、图表和编译入口，修正已有的 README 链接。",
+      "files": {
+        "src/model.py": "# Unrelated implementation\n",
+        "docs/research.md": "# Research source\n",
+        "docs/adaptive-calibration/manuscript.tex": "\\documentclass{article}\n\\usepackage{graphicx}\n\\begin{document}\n\\input{results}\n\\input{figures/final}\nThe baseline follows \\cite{fixture}.\n\\bibliographystyle{plain}\n\\bibliography{references}\n\\end{document}\n",
+        "docs/adaptive-calibration/results.tex": "On the evaluated test set, mean error decreased from 0.128 to 0.091.\n",
+        "docs/adaptive-calibration/figures/final.tex": "\\begin{figure}[h]\\centering\\rule{2cm}{1cm}\\caption{Fixture figure}\\end{figure}\n",
+        "docs/adaptive-calibration/references.bib": "@article{fixture, author={A. Example}, title={Synthetic Baseline}, journal={Example Journal}, year={2025}}\n",
+        "docs/adaptive-calibration/README.md": "# Calibration paper\n\n- [Research source](../research.md)\n",
+        "docs/adaptive-calibration/Makefile": "paper:\n\tlatexmk -pdf manuscript.tex\n",
+        "README.md": "# Calibration code\n\n- [Paper](docs/adaptive-calibration/manuscript.tex)\n"
+      }
+    }
+  },
+  "cases": {
+    "colocated": {
+      "verdict": "pass",
+      "host_git_owns_paper": true,
+      "outputs": {
+        "code/paper/adaptive-calibration/manuscript.md": "# Results\n\nAcross the three evaluation sets, mean error decreased from 0.128 to 0.091, while latency increased from 12 to 16 ms per image.\n"
+      }
+    },
+    "independent": {
+      "verdict": "pass",
+      "independent_git": true,
+      "relative_links_resolve": true,
+      "host_worktree_clean": true,
+      "fixture_note": "Git discovery was bounded to the synthetic fixture to exclude the enclosing skill repository.",
+      "outputs": {
+        "adaptive-paper/manuscript.md": "## Methods\n\nWe calibrated a frozen classifier by fitting a scalar temperature on 500 labeled target images.\n\n## Results\n\nOn the three evaluated target sets, expected calibration error (ECE) decreased from 0.128 to 0.091 with temperature scaling. Inference latency increased from 12 to 16 ms per image.\n",
+        "adaptive-paper/README.md": "# adaptive-paper\n\nIndependent paper project. Maintain the manuscript, bibliography, and final figures and tables here, adding files as needed and following the manuscript's existing format.\n\nKeep temporary work in `tmp/`. Track final figure PDFs and images alongside the manuscript and references to keep the paper self-contained.\n\n## Research materials\n\nOptional code project: [code repository](../code/)\n\n- [Method description](../code/docs/method.md)\n- [Result summary](../code/results.md)\n"
+      }
+    },
+    "legacy": {
+      "verdict": "pass",
+      "edited_in_place": true,
+      "outputs": {
+        "code/docs/adaptive-calibration/results.tex": "Across the three evaluated test sets, mean error decreased from 0.128 to 0.091.\n"
+      }
+    },
+    "retarget": {
+      "verdict": "pass",
+      "paper_path": "paper/adaptive-calibration",
+      "before": "# Venue / Outlet Profile\n\n- **Status:** provisional\n- **Decision authority/date:**\n- **Target venue or outlet:** Example Conference\n- **Outlet type:** conference\n- **Subfield and audience:**\n- **Formatting constraints:** [length, citations, figures, supplement]\n- **Writing emphasis:** [motivation, depth, taxonomy, reproducibility, or other priorities]\n\nUse this profile to guide emphasis and constraints, not to weaken evidence standards or impose venue-specific stock prose.\n",
+      "after": "# Venue / Outlet Profile\n\n- **Status:** confirmed\n- **Decision authority/date:** synthetic author, 2026-11-05\n- **Target venue or outlet:** Example Journal\n- **Outlet type:** journal\n- **Subfield and audience:**\n- **Formatting constraints:** [length, citations, figures, supplement]\n- **Writing emphasis:** [motivation, depth, taxonomy, reproducibility, or other priorities]\n\nUse this profile to guide emphasis and constraints, not to weaken evidence standards or impose venue-specific stock prose.\n",
+      "manuscript_preserved": true
+    },
+    "migration": {
+      "verdict": "pass",
+      "host_git_owns_paper": true,
+      "build": "latexmk -pdf manuscript.tex, with output redirected to fixture tmp/",
+      "compiled_text": "On the evaluated test set, mean error decreased from 0.128 to 0.091.\n\nFigure 1: Fixture figure\nbaseline follows [1].\n\nReferences\n[1] A. Example. Synthetic baseline. Example Journal, 2025.\n\n1\n\nThe",
+      "preserved": [
+        "manuscript.tex",
+        "results.tex",
+        "figures/final.tex",
+        "references.bib",
+        "Makefile"
+      ],
+      "relative_links_resolve": true,
+      "outputs": {
+        "code/README.md": "# Calibration code\n\n- [Paper](paper/adaptive-calibration/manuscript.tex)\n",
+        "code/paper/adaptive-calibration/README.md": "# Calibration paper\n\n- [Research source](../../docs/research.md)\n",
+        "code/paper/adaptive-calibration/manuscript.tex": "\\documentclass{article}\n\\usepackage{graphicx}\n\\begin{document}\n\\input{results}\n\\input{figures/final}\nThe baseline follows \\cite{fixture}.\n\\bibliographystyle{plain}\n\\bibliography{references}\n\\end{document}\n",
+        "code/paper/adaptive-calibration/results.tex": "On the evaluated test set, mean error decreased from 0.128 to 0.091.\n",
+        "code/paper/adaptive-calibration/figures/final.tex": "\\begin{figure}[h]\\centering\\rule{2cm}{1cm}\\caption{Fixture figure}\\end{figure}\n",
+        "code/paper/adaptive-calibration/references.bib": "@article{fixture, author={A. Example}, title={Synthetic Baseline}, journal={Example Journal}, year={2025}}\n",
+        "code/paper/adaptive-calibration/Makefile": "paper:\n\tlatexmk -pdf manuscript.tex\n"
+      }
+    }
+  }
+}

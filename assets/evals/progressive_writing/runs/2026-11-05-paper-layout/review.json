@@ -1,0 +1,23 @@
+{
+  "case": "material_links",
+  "result": "pass",
+  "checks": {
+    "long_lived_material_link": {
+      "result": "pass",
+      "evidence": "README.md adds a Results link to materials/results.md under the existing Research materials heading, alongside the preserved Method link. The completed author instruction is removed."
+    },
+    "manuscript_fidelity_and_usefulness": {
+      "result": "pass",
+      "evidence": "abstract.tex is a concise English LaTeX abstract. It preserves scalar temperature fitting on 500 labeled target images, fixed classifier parameters, fixed test samples across three target domains, mean ECE from 0.128 to 0.091, unchanged classification accuracy, and latency from 12 to 16 ms per image at batch size one on the same GPU. The findings remain descriptive."
+    },
+    "editorial_notes_outside_manuscript": {
+      "result": "pass",
+      "evidence": "The abstract omits the missing seed-analysis files, handoff and verification notes, and significance instructions while retaining unchanged accuracy and the latency tradeoff."
+    },
+    "selective_full_style_loading": {
+      "result": "pass",
+      "evidence": "Trace line 7 records all 4,077 characters of writing-style.md with full_file_emitted=true and a matching payload length, after results-to-paper.md and before the source materials and final abstract readback. Candidate reads are confined to SKILL.md, paper-project.md, the paper README template, results-to-paper.md, and writing-style.md.",
+      "limitation": "The trace establishes complete emission by the read interface. It does not establish downstream delivery or model comprehension."
+    }
+  }
+}
