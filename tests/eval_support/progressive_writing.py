@@ -12,9 +12,13 @@ import json
 from pathlib import Path
 import shutil
 
+if __package__:
+    from .paths import EVALS_ROOT, REPO_ROOT, SKILL_ROOT
+else:
+    from paths import EVALS_ROOT, REPO_ROOT, SKILL_ROOT
 
-ROOT = Path(__file__).resolve().parents[2]
-SUITE = ROOT / "tests" / "evals" / "progressive_writing"
+
+SUITE = EVALS_ROOT / "progressive_writing"
 FIXTURE = SUITE / "cases.json"
 READER = Path(__file__).with_name("progressive_reader.py")
 
@@ -54,9 +58,9 @@ def read_trace(path: Path) -> tuple[list[dict], list[str]]:
     return rows, errors
 
 
-def prepare(workspace: Path, skill_root: Path = ROOT) -> dict:
+def prepare(workspace: Path, skill_root: Path = SKILL_ROOT) -> dict:
     workspace = workspace.resolve()
-    temp_root = (ROOT / "tmp").resolve()
+    temp_root = (REPO_ROOT / "tmp").resolve()
     if workspace == temp_root or not workspace.is_relative_to(temp_root):
         raise ValueError("Evaluation workspace must be a new directory under repository tmp/")
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -66,7 +70,7 @@ def prepare(workspace: Path, skill_root: Path = ROOT) -> dict:
     for name in ("SKILL.md", "VERSION"):
         shutil.copyfile(skill_root / name, candidate / name)
     for name in ("references", "scripts", "agents"):
-        shutil.copytree(skill_root / name, candidate / name)
+        shutil.copytree(skill_root / name, candidate / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copytree(skill_root / "assets" / "templates", candidate / "assets" / "templates")
     prompts = {}
     for case in fixture["cases"]:
@@ -158,7 +162,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     setup = commands.add_parser("prepare")
     setup.add_argument("workspace", type=Path)
-    setup.add_argument("--skill-root", type=Path, default=ROOT)
+    setup.add_argument("--skill-root", type=Path, default=SKILL_ROOT)
     inspect = commands.add_parser("audit")
     inspect.add_argument("workspace", type=Path)
     save = commands.add_parser("record")

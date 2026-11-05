@@ -12,9 +12,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from eval_support.paths import SKILL_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
-INITIALIZER = ROOT / "scripts" / "init_paper_workspace.py"
+
+INITIALIZER = SKILL_ROOT / "scripts" / "init_paper_workspace.py"
 AUTHORITY = "user confirmation, 2026-07-31"
 
 
@@ -222,7 +223,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace.mkdir()
             profile = workspace / "venue_profile.md"
             stale = (
-                (ROOT / "assets" / "templates" / "venue_profile.md")
+                (SKILL_ROOT / "assets" / "templates" / "venue_profile.md")
                 .read_text(encoding="utf-8")
                 .replace("provisional | confirmed", "provisional")
                 .replace("**Decision authority/date:**", f"**Decision authority/date:** {AUTHORITY}")
@@ -251,7 +252,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace.mkdir()
             profile = workspace / "venue_profile.md"
             profile.write_text(
-                (ROOT / "assets" / "templates" / "venue_profile.md")
+                (SKILL_ROOT / "assets" / "templates" / "venue_profile.md")
                 .read_text(encoding="utf-8")
                 .replace("provisional | confirmed", "confirmed"),
                 encoding="utf-8",
@@ -367,7 +368,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace = root / "paper"
             workspace.mkdir()
             outside = root / "outside.md"
-            original = (ROOT / "assets" / "templates" / "venue_profile.md").read_text(encoding="utf-8").replace(
+            original = (SKILL_ROOT / "assets" / "templates" / "venue_profile.md").read_text(encoding="utf-8").replace(
                 "provisional | confirmed", "provisional"
             )
             outside.write_text(original, encoding="utf-8")
@@ -391,7 +392,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace.mkdir()
             profile = workspace / "venue_profile.md"
             profile.write_text(
-                (ROOT / "assets" / "templates" / "venue_profile.md")
+                (SKILL_ROOT / "assets" / "templates" / "venue_profile.md")
                 .read_text(encoding="utf-8")
                 .replace("provisional | confirmed", "provisional"),
                 encoding="utf-8",
@@ -473,7 +474,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace = Path(directory) / "paper"
             workspace.mkdir()
             profile = workspace / "venue_profile.md"
-            original = (ROOT / "assets" / "templates" / "venue_profile.md").read_text(
+            original = (SKILL_ROOT / "assets" / "templates" / "venue_profile.md").read_text(
                 encoding="utf-8"
             ).replace("provisional | confirmed", "provisional")
             profile.write_text(original, encoding="utf-8")
@@ -555,7 +556,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
 
     def test_rejects_hidden_venue_profile_fields(self) -> None:
         canonical = (
-            (ROOT / "assets" / "templates" / "venue_profile.md")
+            (SKILL_ROOT / "assets" / "templates" / "venue_profile.md")
             .read_text(encoding="utf-8")
             .replace("provisional | confirmed", "confirmed")
             .replace("**Decision authority/date:**", f"**Decision authority/date:** {AUTHORITY}")
@@ -590,7 +591,7 @@ class InitPaperWorkspaceTests(unittest.TestCase):
             workspace = Path(directory) / "paper"
             workspace.mkdir()
             profile = (
-                (ROOT / "assets" / "templates" / "venue_profile.md")
+                (SKILL_ROOT / "assets" / "templates" / "venue_profile.md")
                 .read_text(encoding="utf-8")
                 .replace("provisional | confirmed", "provisional")
             )

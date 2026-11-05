@@ -14,9 +14,10 @@ from pathlib import Path
 from unittest import mock
 from urllib.parse import unquote, urlsplit
 
+from eval_support.paths import REPO_ROOT, SKILL_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
-INITIALIZER = ROOT / "scripts" / "init_paper_project.py"
+
+INITIALIZER = SKILL_ROOT / "scripts" / "init_paper_project.py"
 
 
 def path_state(path: Path) -> tuple:
@@ -43,7 +44,7 @@ def tree_state(root: Path) -> dict[str, tuple]:
 
 class InitPaperProjectTests(unittest.TestCase):
     def setUp(self) -> None:
-        temporary_root = Path(os.environ.get("TMPDIR", ROOT / "tmp"))
+        temporary_root = Path(os.environ.get("TMPDIR", REPO_ROOT / "tmp"))
         temporary_root.mkdir(exist_ok=True)
         temporary = tempfile.TemporaryDirectory(prefix="paper-project-test-", dir=temporary_root)
         self.addCleanup(temporary.cleanup)

@@ -4,36 +4,37 @@ import re
 import unittest
 from pathlib import Path
 
+from eval_support.paths import SKILL_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillPackageTests(unittest.TestCase):
     def test_frontmatter_and_token_budget(self) -> None:
-        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
         _, frontmatter, _ = text.split("---", 2)
         keys = {line.split(":", 1)[0].strip() for line in frontmatter.splitlines() if ":" in line}
         self.assertEqual(keys, {"name", "description"})
         self.assertLessEqual(len(text.split()), 300)
         self.assertLessEqual(len(text), 4_000)
-        for reference in (ROOT / "references").glob("*.md"):
+        for reference in (SKILL_ROOT / "references").glob("*.md"):
             self.assertLessEqual(len(reference.read_text(encoding="utf-8")), 6_000)
 
     def test_all_local_markdown_links_resolve(self) -> None:
-        markdown_files = [ROOT / "SKILL.md", *(ROOT / "references").glob("*.md")]
+        markdown_files = [SKILL_ROOT / "SKILL.md", *(SKILL_ROOT / "references").glob("*.md")]
         for markdown in markdown_files:
             text = markdown.read_text(encoding="utf-8")
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
                 if "://" in target:
                     continue
                 resolved = (markdown.parent / target).resolve()
+                self.assertTrue(resolved.is_relative_to(SKILL_ROOT), f"link leaves the package in {markdown}: {target}")
                 self.assertTrue(resolved.exists(), f"broken link in {markdown}: {target}")
 
     def test_markdown_prose_is_not_hard_wrapped(self) -> None:
         markdown_files = [
-            ROOT / "SKILL.md",
-            *(ROOT / "references").glob("*.md"),
-            *(ROOT / "assets" / "templates").glob("*.md"),
+            SKILL_ROOT / "SKILL.md",
+            *(SKILL_ROOT / "references").glob("*.md"),
+            *(SKILL_ROOT / "assets" / "templates").glob("*.md"),
         ]
         for markdown in markdown_files:
             in_fence = False
@@ -71,15 +72,11 @@ class SkillPackageTests(unittest.TestCase):
                 previous_textual = is_plain or is_list_item
 
     def test_ui_metadata_and_package_shape(self) -> None:
-        metadata = (ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        metadata = (SKILL_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertIn('display_name: "Academic Research Harness"', metadata)
         self.assertIn("$academic-research-harness", metadata)
         self.assertRegex(metadata, r'short_description: "[^"\n]{25,64}"')
-        self.assertFalse((ROOT / "README.md").exists())
-
         allowed = {
-            ".git",
-            ".gitignore",
             "SKILL.md",
             "VERSION",
             "LICENSE",
@@ -87,19 +84,14 @@ class SkillPackageTests(unittest.TestCase):
             "assets",
             "references",
             "scripts",
-            "tests",
-            "tmp",
         }
-        self.assertFalse({path.name for path in ROOT.iterdir()} - allowed)
+        self.assertEqual({path.name for path in SKILL_ROOT.iterdir()}, allowed)
+        self.assertEqual({path.name for path in (SKILL_ROOT / "assets").iterdir()}, {"templates"})
         runtime_payload = sum(
             path.stat().st_size
-            for path in ROOT.rglob("*")
+            for path in SKILL_ROOT.rglob("*")
             if path.is_file()
-            and ".git" not in path.parts
             and "__pycache__" not in path.parts
-            and not path.is_relative_to(ROOT / "tests")
-            and not path.is_relative_to(ROOT / "assets" / "evals")
-            and not path.is_relative_to(ROOT / "tmp")
         )
         self.assertLessEqual(runtime_payload, 85_000)
 
@@ -112,11 +104,11 @@ class SkillPackageTests(unittest.TestCase):
             "claim_audit": ("evidence-and-citations.md", "literature.md", "repo-to-paper.md"),
         }
         for route, names in route_bundles.items():
-            size = sum((ROOT / "references" / name).stat().st_size for name in names)
+            size = sum((SKILL_ROOT / "references" / name).stat().st_size for name in names)
             self.assertLessEqual(size, 15_000, route)
 
     def test_supporting_references_are_reachable(self) -> None:
-        pending = [ROOT / "SKILL.md"]
+        pending = [SKILL_ROOT / "SKILL.md"]
         visited: set[Path] = set()
         while pending:
             path = pending.pop().resolve()
@@ -126,9 +118,9 @@ class SkillPackageTests(unittest.TestCase):
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if "://" not in target and target.endswith(".md"):
                     resolved = (path.parent / target).resolve()
-                    if resolved.is_relative_to(ROOT / "references"):
+                    if resolved.is_relative_to(SKILL_ROOT / "references"):
                         pending.append(resolved)
-        for reference in (ROOT / "references").glob("*.md"):
+        for reference in (SKILL_ROOT / "references").glob("*.md"):
             self.assertIn(reference.resolve(), visited, f"unreachable reference: {reference}")
 
 

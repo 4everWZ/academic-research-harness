@@ -10,6 +10,8 @@ From the repository root, create an isolated workspace with the repository's Pyt
 python tests/eval_support/progressive_writing.py prepare tmp/progressive-writing-next
 ```
 
+The default candidate comes from `skills/academic-research-harness/`. Use `--skill-root` to evaluate a different skill directory.
+
 Give each case a separate fresh-context subagent using its exact entry in `tmp/progressive-writing-next/worker_prompts.json`. Keep the fixture, scoring guidance, previous runs and other cases out of writer contexts. Writers start with the author request and `candidate/SKILL.md`, then select references themselves through `python read.py <relative-path>`. Do not mention a required reference or provide reference contents in their starting prompts. The candidate package is available on disk; it is never preloaded into the prompt. Do not activate installed copies or unrelated skills.
 
 After the writers finish, inspect the reading and artifact evidence:

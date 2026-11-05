@@ -7,10 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from eval_support.paths import SKILL_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR = ROOT / "scripts" / "validate_paper_index.py"
-TEMPLATE = ROOT / "assets" / "templates" / "paper_index.md"
+
+VALIDATOR = SKILL_ROOT / "scripts" / "validate_paper_index.py"
+TEMPLATE = SKILL_ROOT / "assets" / "templates" / "paper_index.md"
 TEMPLATE_TABLE = [line for line in TEMPLATE.read_text(encoding="utf-8").splitlines() if line.startswith("|")]
 HEADER, DELIMITER, PLACEHOLDER = TEMPLATE_TABLE[:3]
 

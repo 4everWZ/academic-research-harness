@@ -7,15 +7,16 @@ import sys
 import tempfile
 import unittest
 
-from eval_support.progressive_writing import FIXTURE, ROOT, SUITE, audit, prepare, record
+from eval_support.paths import REPO_ROOT, SKILL_ROOT
+from eval_support.progressive_writing import FIXTURE, SUITE, audit, prepare, record
 
 
 class ProgressiveWritingTests(unittest.TestCase):
     """Check retained cases and evidence tooling, not language-model behavior."""
 
     def setUp(self) -> None:
-        temp_root = (ROOT / "tmp").resolve()
-        self.assertTrue(temp_root.is_relative_to(ROOT.resolve()))
+        temp_root = (REPO_ROOT / "tmp").resolve()
+        self.assertTrue(temp_root.is_relative_to(REPO_ROOT))
         temp_root.mkdir(exist_ok=True)
         temporary = tempfile.TemporaryDirectory(prefix="progressive-tests-", dir=temp_root)
         self.addCleanup(temporary.cleanup)
@@ -66,7 +67,7 @@ class ProgressiveWritingTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             prepare(self.workspace)
         with self.assertRaises(ValueError):
-            prepare(ROOT / "assets" / "unexpected-evaluation-workspace")
+            prepare(SKILL_ROOT / "unexpected-evaluation-workspace")
 
     def test_reader_emits_full_unicode_text_and_rejects_parent_access(self) -> None:
         prepare(self.workspace)

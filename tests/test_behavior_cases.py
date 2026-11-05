@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import json
 import unittest
-from pathlib import Path
+
+from eval_support.paths import EVALS_ROOT
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "tests" / "evals" / "behavior_cases.json"
+CASES = EVALS_ROOT / "behavior_cases.json"
 
 
 class BehaviorCaseTests(unittest.TestCase):
