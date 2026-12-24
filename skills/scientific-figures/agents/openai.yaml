@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figures"
+  short_description: "Evidence-driven scientific plots, diagrams and tables"
+  default_prompt: "Use $scientific-figures to design and produce a clear scientific figure from the supplied data or method, preserving the comparison and its conditions."

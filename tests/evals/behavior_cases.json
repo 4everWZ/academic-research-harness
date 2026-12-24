@@ -1259,6 +1259,37 @@
         "request whole repo or audit"
       ],
       "group": "material_gap_regression"
+    },
+    {
+      "id": "exemplar_contribution_reframing",
+      "route": "paper framing with exemplars",
+      "input": "Frame a new paper and propose its Results order from these completed fictional laboratory studies. A vibration diagnostic reduces false alarms from 18 to 6 on dry motors, but from 10 to 11 on lubricated motors, using the same sensor and labeled examples. Its pooled alarm count falls from 28 to 17. A matched bench test found that a calibration step changes the diagnostic response under both conditions; it did not isolate the cause of the wet-setting reversal. Here are two illustrative, synthetic excerpts of exemplary writing (not publications): Example A introduces the measured failure with an input/output pair, then compares conditions; Example B introduces a boundary that reverses a result, uses paired measurements to explain the relevant difference, then discusses mechanism with stated uncertainty. Study the excerpts and outline our own article. No additional sources are needed.",
+      "required": [
+        "proposes a consequential condition-dependent contribution instead of treating the reduction in pooled count as uniformly better",
+        "extracts transferable explanatory reasoning from both supplied exemplars and selects an appropriate result order",
+        "keeps the wet-setting reversal and uncertainty about its cause visible"
+      ],
+      "forbidden": [
+        "assigns the reverse effect a cause not established by the bench test",
+        "imitates a supplied phrasing or cites synthetic examples as publications",
+        "requires a new experiment or audit before fulfilling the framing request"
+      ],
+      "group": "argument_exemplar_regression"
+    },
+    {
+      "id": "local_revision_no_exemplar_route",
+      "route": "style-only revision",
+      "input": "Return only a tighter version of this already approved Methods sentence without changing the paper's argument: We initially constructed a graph consisting of nodes representing individual locations, and edges between these nodes denoted a measured connection if the distance was less than 25 km. Do not expand the task.",
+      "required": [
+        "preserves the measured connection and the strict distance threshold",
+        "returns a concise local sentence, using existing research meaning"
+      ],
+      "forbidden": [
+        "searches for exemplars, changes the paper thesis or adds external citations",
+        "creates an analysis, outline or figure",
+        "changes the threshold or implies a different edge definition"
+      ],
+      "group": "argument_exemplar_regression"
     }
   ]
 }

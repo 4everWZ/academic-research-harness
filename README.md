@@ -1,6 +1,11 @@
 # Academic Research Harness
 
-Use [skills/academic-research-harness](skills/academic-research-harness/) as the installable skill directory. It contains the instructions, references, templates, and runtime scripts.
+Two independently installable skills for writing research and communicating evidence visually:
+
+- [Academic Writing](skills/academic-writing/): frame, draft or revise manuscripts, study exemplary writing, position contributions and check manuscript evidence.
+- [Scientific Figures](skills/scientific-figures/): design or produce scientific plots, tables, diagrams and publication-ready figures, including standalone figure tasks.
+
+Use either skill directory with your skill manager. Existing installations of `academic-research-harness` should migrate to `academic-writing`; install `scientific-figures` separately when needed. Caption-only prose belongs to writing; visual design and figure production belong to figures.
 
 Tests, fixtures, and evaluation history live in `tests/`. Run the suite from the repository root:
 
@@ -8,4 +13,4 @@ Tests, fixtures, and evaluation history live in `tests/`. Run the suite from the
 python -m unittest discover -s tests
 ```
 
-See the [progressive writing evaluation](tests/evals/progressive_writing/README.md) for the model evaluation workflow.
+See the [progressive writing evaluation](tests/evals/progressive_writing/README.md) and [writing](tests/evals/behavior_cases.json) or [figure](tests/evals/figure_cases.json) behavior cases for evaluating the skills. Behavior cases require actual independent work and review; passing unit tests does not establish a behavioral pass.

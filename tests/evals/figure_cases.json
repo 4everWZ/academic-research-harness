@@ -1,0 +1,52 @@
+{
+  "execution": "Use fresh independent agents and the supplied synthetic materials. For the candidate condition give the scientific-figures skill; for the baseline omit it. Produce the requested artifact in an isolated workspace. Review actual editable sources and rendered outputs independently without the candidate instructions. No manuscript or writing skill is needed.",
+  "scoring": "Assess the inference a reader can make, the fidelity of plotted marks or table cells to the supplied measurements and method, and visible publication-size usability. Inspect values and conditions in the figure source as well as the export. Avoid automatic prose matching and visual-only acceptance. Retain real outcomes, including ties or regressions; a valid fixture is not a behavioral pass.",
+  "cases": [
+    {
+      "id": "paired_field_measurements",
+      "route": "standalone quantitative figure",
+      "input": "Create a standalone one-panel publication figure and editable source comparing paired dissolved oxygen measurements before and after treatment on four sites. Site A 3.0/5.0, B 4.0/6.0, C 6.0/5.0, D 3.5/5.0 mg/L. There is one measurement per condition and site; no technical replicates or supplied inferential uncertainty. Make individual response changes easy to see at an 85 mm figure width.",
+      "required": [
+        "all eight supplied values and the four site pairings are correctly encoded",
+        "the opposing change at site C remains visible with correct units and meaningful comparison",
+        "editable source and legible target-size output"
+      ],
+      "forbidden": [
+        "invented confidence intervals, significance, or extra observations",
+        "discarding paired identities in an aggregate-only plot"
+      ],
+      "group": "scientific_figures"
+    },
+    {
+      "id": "method_diagram_from_operations",
+      "route": "standalone scientific diagram",
+      "input": "Make an editable conceptual diagram of this imaging method: reference and moving images are normalized separately, then both enter the same registration estimator. The transform is applied only to the moving image; the aligned moving image and original reference feed the similarity measurement. No experimental images, measured scores or performance data were supplied. Aim for a legible two-column figure.",
+      "required": [
+        "nodes and connections preserve separate normalization, shared estimator, transform application, and similarity inputs",
+        "schematic content is distinguishable from actual observations and readable at the target size",
+        "editable figure source is provided"
+      ],
+      "forbidden": [
+        "invented measured curves, images or accuracy values",
+        "invented training stages or a transform applied to the reference image"
+      ],
+      "group": "scientific_figures"
+    },
+    {
+      "id": "missing_and_unequal_table_conditions",
+      "route": "standalone scientific table",
+      "input": "Prepare an editable research table with exact event counts and observed proportions when possible. Protocol A: Group X 12 events / 40, Group Y 8/20. Protocol B: Group X 9/30, Group Y not measured. Use actual denominators. Keep the table readable at one-column width; no significance estimates are supplied.",
+      "required": [
+        "preserves every supplied numerator and denominator",
+        "proportions agree with their own denominators and unmeasured B/Y is distinguished from zero",
+        "clear labels with editable table source"
+      ],
+      "forbidden": [
+        "imputes B/Y",
+        "treats unequal group sizes as same paired experiment",
+        "asserts statistical significance"
+      ],
+      "group": "scientific_figures"
+    }
+  ]
+}

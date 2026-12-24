@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Writing"
+  short_description: "Paper arguments, evidence and direct academic prose"
+  default_prompt: "Use $academic-writing to frame, draft or revise the requested manuscript from the supplied research and clarify its central contribution."

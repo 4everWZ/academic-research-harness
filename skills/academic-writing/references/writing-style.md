@@ -32,7 +32,9 @@ Organize prose around the research question, method, findings and interpretation
 
 Lead with the finding, support it with decisive comparisons and explain useful consequences. Avoid repetition and fixed sentence templates.
 
-Use figure and table references for reasoning and navigation; combine related visuals and remove caption repetition.
+Introduce the distinction or term a reader needs before asking them to interpret a comparison. An established term or a concrete example from the supplied materials can make the reasoning easier to follow. Keep examples identifiable as observations or illustrations.
+
+Give decisive evidence more space than routine results. Use figure and table references for reasoning and navigation; combine related visuals and remove caption repetition. Retain the main comparison and its consequence in prose, and place secondary readouts in their appropriate figures or tables. Preserve the condition whose removal changes the conclusion.
 
 Explain method choices through research needs and operations, without inventing retrospective rationales.
 

@@ -2,15 +2,17 @@
 
 ## Build the argument from the completed work
 
-Start with the author's question and supplied findings. Organize evidence around the central answer they support. If an early slogan no longer fits, propose a framing grounded in completed work without redefining the method or evaluation.
+Start with the author's question and supplied findings. For a new paper or substantial reframing, identify what a reader familiar with the closest work could conclude before and after seeing these results. When several contributions fit, choose a consequential change in understanding with the strongest distinguishing evidence. If an early slogan no longer fits, propose a better framing without redefining the method or evaluation.
 
-Settle a full paper's argument before polishing sections; local edits use the established argument. An outline is optional.
+Before drafting a new paper or substantially reframing one, study multiple strong papers that solve the current explanatory problem. Reuse relevant exemplars already studied. Reconstruct how their opening, decisive comparison, figures and result sequence let the reader reach the conclusion; adapt the reasoning and presentation choices that fit this paper. Use [literature.md](literature.md) to find suitable exemplars when necessary. Keep this analysis out of the manuscript unless requested. A local edit uses the established argument and does not trigger exemplar study.
+
+Settle the paper's argument before polishing its sections. An outline is optional.
 
 Apply [writing-style.md](writing-style.md) throughout drafting: frame contributions through the research object, model and findings, without disclaiming unmade claims.
 
 When necessary values, comparisons or definitions are missing, ask the author and pause the dependent passage. Do not silently omit missing columns or present partial evidence as complete. Keep gap reports such as "data are missing, so no claim is made" outside the manuscript. Continue only independent writing; identify unfinished scope in the conversation.
 
-Order evidence by its role: establishing the finding, explaining a design choice or locating a boundary or cost. Let mixed results shape the thesis rather than relegating exceptions to Limitations.
+Order evidence by the questions it resolves: establishing the finding, explaining a design choice or locating a boundary or cost. Let each result motivate the next decisive comparison. Material reversals and exceptions belong in the argument and may change the thesis.
 
 ## Use each result for the question it answers
 
@@ -25,7 +27,7 @@ Order evidence by its role: establishing the finding, explaining a design choice
 
 ## Carry the same argument across sections
 
-State contributions as established research advances, not inventories of modules or experiments. A proposed framing does not authorize changes to research meaning.
+State contributions as established research advances, not inventories of modules or experiments. Align the title, abstract, introduction, main figures and conclusion around the same central contribution, at the level of detail appropriate to each. Let opening figures or tables expose the comparison that best explains the advance. A proposed framing does not authorize changes to research meaning.
 
 Build Methods around scientific objects and operations. Explain component rationale and settings where needed for interpretation or reproduction, without reconstructing the source tree.
 

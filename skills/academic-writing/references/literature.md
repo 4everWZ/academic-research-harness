@@ -16,6 +16,10 @@ Resolve the actual publication venue and track from the official record. A works
 
 For reading recommendations, give each selected paper's title, year, actual venue/track or preprint status, direct link and role in the article. Explain a venue-preference exception by its concrete value, such as closest prior work or missing coverage. For manuscript drafting, use normal citations and keep selection notes outside the prose. Note limitations only when they change the proposed use; no per-paper scorecard or automatic index is needed.
 
+## Select exemplars for explanation
+
+For scientific positioning, find the closest work; for writing exemplars, also consider papers that solve the same explanatory problem, even in another area. Examine the relevant passage, decisive comparison and figure together. Select the explanatory choice that transfers to the current evidence, readership and venue. An exemplar of exposition earns a manuscript citation only when it supports a scientific claim.
+
 ## Turn the search into positioning
 
 Compare the nearest work on the axis the paper changes, such as supervision, adaptation access, objective, or evaluation setting. Organize Related Work around those distinctions instead of one summary per paper. Earlier overlap and comparable negative findings should change the positioning when they undermine the proposed contribution. Apply [writing-style.md](writing-style.md) to state contributions without novelty disclaimers or apologies.
