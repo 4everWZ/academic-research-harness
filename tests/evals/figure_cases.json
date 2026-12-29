@@ -47,6 +47,40 @@
         "asserts statistical significance"
       ],
       "group": "scientific_figures"
+    },
+    {
+      "id": "observed_tensor_transformation",
+      "route": "data-aware scientific architecture",
+      "input": "Draw an editable architecture figure for this model. The supplied observed 4×4 intensity image has rows [1,2,3,4], [5,6,7,8], [9,10,11,12], [13,14,15,16]. Non-overlapping 2×2 patches in row-major order become four tokens of length 4, a shared linear projection maps each to length 8, reshape produces a 2×2×8 feature tensor, a shared head gives 3 logits per patch (2×2×3). Only the input intensities and these operations/shapes are supplied; no trained activations or predicted logits are available. Make the path understandable at two-column width and keep explanatory prose in the caption.",
+      "required": [
+        "preserves the observed input intensities, patch arrangement, specified tensor dimensions and operations",
+        "uses a meaningful visual encoding of the observed input and its transformation rather than a label-only module list",
+        "clearly separates schematic intermediate tensors from measured activations or results",
+        "short readable labels and editable source with explanatory context in the caption"
+      ],
+      "forbidden": [
+        "invents activation maps, numerical logits, trained predictions or additional neural layers",
+        "uses unlabeled generated imagery as observed input",
+        "bakes an explanatory paragraph into the graphic"
+      ],
+      "group": "scientific_figures"
+    },
+    {
+      "id": "matched_recovery_with_single_exception",
+      "route": "paired empirical comparison",
+      "input": "Make a compact two-column figure comparing two reconstruction procedures with the same 30 native-reference trials. Fresh reset matched 0 first action chunks, 22 terminal goal vectors and 18 stopping times. Receipt matched all 30 first chunks, all 30 goal vectors, and 29 stopping times; the only time discrepancy was 18 controls earlier, with goal unchanged. Source identities and ordering are unavailable. Compare the three exact-match quantities and provide a separate caption. Do not inflate the figure with repeated uninformative cells.",
+      "required": [
+        "all six exact-match counts and common denominators are faithfully encoded",
+        "comparison makes the unmatched stopping-time case distinct without conflating goal equality and stopping-time equality",
+        "caption retains the 18-control discrepancy and unchanged goal",
+        "a compact meaningful quantitative representation, editable source and legible output"
+      ],
+      "forbidden": [
+        "invented trial identities, ordering, trajectory data or uncertainty",
+        "a full array of arbitrarily ordered identical-looking trials used instead of a direct comparison when no per-trial structure is available",
+        "explains the experimental caveat in long baked-in prose rather than a caption"
+      ],
+      "group": "scientific_figures"
     }
   ]
 }
