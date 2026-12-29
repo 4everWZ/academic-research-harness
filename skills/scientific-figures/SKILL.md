@@ -5,7 +5,7 @@ description: "Use to design, produce or revise scientific figures and tables, in
 
 # Scientific Figures
 
-Identify what the reader needs to compare, trace or notice in the supplied data, results or method. Choose a figure or table that makes the scientific relationship clear. Study strong exemplar figures when the visual choice is unclear; transfer their encoding only when the evidence carries the same meaning.
+Identify what the reader needs to compare, trace or notice in the supplied data, results or method. Choose a figure or table that makes the scientific relationship clear. For a new or substantially redesigned paper figure, or when the right visual encoding is unclear, inspect strong relevant published figures themselves, not just their captions. Adapt how they communicate the scientific object, mechanism or decisive comparison; transfer visual encodings only when the evidence carries the same meaning.
 
 Construct quantitative marks from supplied measurements. Preserve units, pairing, denominators, uncertainty, relevant baselines and material exceptions. Distinguish missing observations from zero. Ask for a concrete missing value or definition when it would change the comparison; do not invent observations or uncertainty.
 
