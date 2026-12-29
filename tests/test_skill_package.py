@@ -102,7 +102,7 @@ class SkillPackageTests(unittest.TestCase):
                 self.assertIn(f'display_name: "{display_name}"', metadata)
                 self.assertIn(f"${skill_root.name}", metadata)
                 self.assertRegex(metadata, r'short_description: "[^"\n]{25,64}"')
-                allowed = common | ({"assets", "scripts"} if skill_root == SKILL_ROOT else set())
+                allowed = common | {"scripts"} | ({"assets"} if skill_root == SKILL_ROOT else set())
                 self.assertEqual({path.name for path in skill_root.iterdir()}, allowed)
                 runtime_payload = sum(
                     content_size(path)

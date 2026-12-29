@@ -13,4 +13,4 @@ Draw method diagrams from the described operations: use visual representations o
 
 When producing or revising a figure, use the project's existing editable source, layout and target format where available. Inspect the actual export at its intended size for legibility, accessibility and agreement with the data and comparison. Explain in the caption what is compared and under which relevant conditions.
 
-For plot, diagram, layout and export choices, read [figure-design.md](references/figure-design.md) as needed. Figure work does not require a complete manuscript or a separate analysis workflow.
+For plot, diagram, layout and export choices, read [figure design](references/figure-design.md). For searchable composition examples and native editable SVG/PPTX, start with the [bundled FigureAtlas kit](references/figure-atlas.md). Figure work does not require a complete manuscript or a separate analysis workflow.
